@@ -1,26 +1,13 @@
-# Warmify Mood And Moment
+<small>I was curious to see how easy it really is to build an app using AI.
 
-Implement exactly the screenshot and nothing else
+So, I picked a problem from my own life and turned it into a little experiment called **Warmify**.
 
-This project was built with [Lovable](https://lovable.dev).
+It's a simple emotional wellness app with activities to help navigate self-criticism, comparison, self-doubt and everyday pressures.
 
-**Live app**: https://warmify-mood-and-moment.lovable.app
+AI did most of the heavy lifting. I brought the idea, experimented with prompts and made decisions along the way.
 
-## Build with Lovable
+There's still a whole lot I'd like to change and improve, but that wasn't really the point of this exercise. I wanted to try building something, and I did. :)
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/b9df465e-4a9f-404c-b10a-e5e8a123152a).
+Sharing it here because things can be celebrated while they're still a work in progress, too!
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+https://warmify-mood-and-moment.lovable.app</small>
