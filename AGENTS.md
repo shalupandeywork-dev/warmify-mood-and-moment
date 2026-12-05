@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## App architecture
+
+- Keep the exercise catalogue and local-history validation in a browser-safe wellness module so every view uses the same activity definitions.
+- Mount the local wellness provider in the root shell; access browser storage only after hydration or in events to preserve SSR and history across navigation.
+- Use separate Home, Activities and History routes, with the shared exercise dialog handling check-in, guidance and completion consistently.
