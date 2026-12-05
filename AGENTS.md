@@ -35,4 +35,5 @@ use the editor.
 
 - Keep the exercise catalogue and local-history validation in a browser-safe wellness module so every view uses the same activity definitions.
 - Mount the local wellness provider in the root shell; access browser storage only after hydration or in events to preserve SSR and history across navigation.
-- Use separate Home, Activities and History routes, with the shared exercise dialog handling check-in, guidance and completion consistently.
+- Use separate Home, Activities, Quotes, Learn and History routes, with the shared exercise dialog handling check-in, guidance and completion consistently.
+- Keep curated quotes, learning references and favorite validation in a browser-safe library; the root wellness provider owns local favorites and clears them with history so privacy behavior remains consistent across pages.

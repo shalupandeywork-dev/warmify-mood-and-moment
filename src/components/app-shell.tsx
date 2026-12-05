@@ -7,17 +7,21 @@ import {
   History,
   ShieldCheck,
   Sun,
-  Heart,
-  Leaf,
+  HeartHandshake,
+  Compass,
   Mountain,
   Trash2,
+  Quote,
+  BookOpen,
 } from "lucide-react";
 import { Button } from "./ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "./ui/dialog";
 import { useWellness } from "./wellness-provider";
 import type { CategoryId } from "@/lib/wellness";
 export function CategoryIcon({ category }: { category: CategoryId }) {
-  const Icon = { mood: Sun, kindness: Heart, perspective: Leaf, pressure: Mountain }[category];
+  const Icon = { mood: Sun, kindness: HeartHandshake, perspective: Compass, pressure: Mountain }[
+    category
+  ];
   return (
     <span className={`category-icon tone-${category}`}>
       <Icon />
@@ -29,7 +33,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const [cleared, setCleared] = useState(false);
-  const { clear, storageError, entries } = useWellness();
+  const { clear, storageError, entries, favorites } = useWellness();
   return (
     <>
       <header className="app-header">
@@ -61,7 +65,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         )}
         {children}
         <footer className="wellness-footer">
-          Warmify is a general wellness tool, not a substitute for professional mental health care.
+          Warmify is for general emotional wellness. It does not replace therapy, counselling or
+          professional support.
         </footer>
       </main>
       <nav className="bottom-nav" aria-label="Main navigation">
@@ -69,6 +74,8 @@ export function AppShell({ children }: { children: ReactNode }) {
           {[
             { to: "/" as const, label: "Home", Icon: Home },
             { to: "/activities" as const, label: "Activities", Icon: LayoutGrid },
+            { to: "/quotes" as const, label: "Quotes", Icon: Quote },
+            { to: "/learn" as const, label: "Learn", Icon: BookOpen },
             { to: "/history" as const, label: "History", Icon: History },
           ].map(({ to, label, Icon }) => (
             <Link
@@ -88,8 +95,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           <ShieldCheck className="text-sage-foreground" />
           <DialogTitle className="exercise-title">A space that stays yours.</DialogTitle>
           <DialogDescription className="exercise-copy">
-            Your mood check-ins, reflections and completed activities are saved only in this
-            browser. No account, no cloud storage. Clearing browser data will also remove them.
+            Your mood check-ins, reflections, completed activities and favorite quotes are saved
+            only in this browser. No account, no cloud storage. Clearing browser data will also
+            remove them.
           </DialogDescription>
           {cleared && !storageError ? (
             <p role="status" className="text-sm text-sage-foreground">
@@ -99,7 +107,8 @@ export function AppShell({ children }: { children: ReactNode }) {
             <>
               <p className="exercise-copy">
                 Delete all {entries.length} saved {entries.length === 1 ? "activity" : "activities"}
-                , including mood entries and reflections? This cannot be undone.
+                and {favorites.length} saved {favorites.length === 1 ? "quote" : "quotes"},
+                including mood entries and reflections? This cannot be undone.
               </p>
               <Button
                 variant="destructive"

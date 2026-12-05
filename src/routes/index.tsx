@@ -1,11 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowRight, Clock3, Sparkles, Sprout } from "lucide-react";
+import { ArrowRight, BookOpen, Clock3, Quote, Sparkles } from "lucide-react";
 import { AppShell, CategoryIcon } from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
 import { ExerciseDialog } from "@/components/exercise-dialog";
 import { activities, categories, dailyActivity, duration, type Activity } from "@/lib/wellness";
 import olive from "@/assets/warmify-olive.asset.json";
+import { quotes } from "@/lib/wellness-library";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -23,6 +24,8 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: olive.url },
+      { name: "twitter:image", content: olive.url },
     ],
   }),
   component: HomePage,
@@ -93,9 +96,27 @@ function HomePage() {
           ))}
         </div>
       </section>
-      <p className="gentle-note">
-        <Sprout size={16} strokeWidth={1.4} /> Small moments count. Even on the ordinary days.
-      </p>
+      <section className="home-quote" aria-label="A grounding thought">
+        <Quote strokeWidth={1.4} />
+        <div>
+          <p className="eyebrow">A thought to carry with you</p>
+          <blockquote>{quotes[0]?.text}</blockquote>
+          <p className="quote-credit">Warmify reflections</p>
+        </div>
+        <Button asChild variant="ghost">
+          <Link to="/quotes">
+            Explore quotes <ArrowRight />
+          </Link>
+        </Button>
+      </section>
+      <Link to="/learn" className="home-learn">
+        <BookOpen />
+        <div>
+          <h2>Why these practices?</h2>
+          <p>A little context from psychology-based self-help.</p>
+        </div>
+        <ArrowRight />
+      </Link>
       <ExerciseDialog activity={selected} onClose={() => setSelected(null)} />
     </AppShell>
   );
